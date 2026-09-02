@@ -16,6 +16,5 @@
 ### Resources
 * **[Citation & References](Citation-and-References)**
 * [GitHub Repository](https://github.com/stajichlab/Phyling)
-* [Nextflow Workflow (nf_phyling)](https://github.com/stajichlab/nf_phyling)
 * [Bioconda Package](https://anaconda.org/bioconda/phyling)
-* [G3 Article (DOI)](https://doi.org/10.1093/g3journal/jkag062)
+* [Nextflow Workflow (nf_phyling)](https://github.com/stajichlab/nf_phyling)

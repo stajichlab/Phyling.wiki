@@ -31,7 +31,7 @@ phyling filter -i FILE1.mfa FILE2.mfa ... -n TOP_N [OPTIONS]
 | `-o` | `--output` | `phyling-tree-[TIMESTAMP]` | Output directory for `treeness.tsv` and selected alignment symlinks. |
 | | `--seqtype` | `AUTO` | Sequence type (`pep`, `dna`, or `AUTO`). |
 | | `--ml` | `False` | Enable maximum-likelihood estimation during initial single-gene tree building. |
-| `-t` | `--threads` | `6` | CPU threads allocated for parallel marker evaluation. |
+| `-t` | `--threads` | `All CPUs` | CPU threads allocated for parallel marker evaluation (default: all available CPUs). |
 | `-v` | `--verbose` | `False` | Verbose logging mode. |
 | `-h` | `--help` | | Display help message and exit. |
 

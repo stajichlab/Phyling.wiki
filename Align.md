@@ -33,7 +33,7 @@ phyling align -I DIRECTORY -m MARKERSET [OPTIONS]
 | `-E` | `--evalue` | `1e-10` | `hmmsearch` E-value threshold (used when bitscore cutoff file is not available in HMM set). |
 | `-M` | `--method` | `hmmalign` | Alignment engine (`hmmalign` or `muscle`). |
 | | `--non_trim` | `False` | Retain non-trimmed alignment columns (do not trim unaligned regions). |
-| `-t` | `--threads` | `8` | Total CPU threads to allocate for parallel HMM search and alignment. |
+| `-t` | `--threads` | `All CPUs` | Total CPU threads to allocate for parallel HMM search and alignment (default: all available CPUs). |
 | `-v` | `--verbose` | `False` | Verbose debug output logging. |
 | `-h` | `--help` | | Display help message and exit. |
 

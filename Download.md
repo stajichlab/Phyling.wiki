@@ -57,7 +57,7 @@ phyling download metazoa_odb10
 
 ## Automatic Update Checking
 
-Each time `phyling download` or `phyling align` runs, Phyling checks online metadata for dataset updates.
+Each time `phyling download` runs, Phyling checks online metadata for dataset updates.
 
 - If a newer version is available online, the local dataset will be marked as **[Outdated]** in `phyling download list`.
 - To update an outdated dataset, re-run `phyling download [markerset]`.

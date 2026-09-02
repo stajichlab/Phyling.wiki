@@ -32,9 +32,9 @@ phyling tree -i FILE1.mfa FILE2.mfa ... [OPTIONS]
 | `-M` | `--method` | `ft` | Tree inference engine: `ft` (FastTree), `raxml` (RAxML-NG), or `iqtree` (IQ-TREE). |
 | `-c` | `--concat` | `False` | Use concatenated supermatrix strategy instead of consensus trees. |
 | `-p` | `--partition` | `False` | Enable partitioned analysis by sequence marker (only valid with `-c` in IQ-TREE or RAxML-NG). |
-| `-f` | `--figure` | `False` | Render a visual tree plot (`.png`/`.pdf`) via Matplotlib. |
+| `-f` | `--figure` | `False` | Render a simple tree visualization (`.png`/`.pdf`) via Matplotlib. |
 | | `--seed` | `-1` | Random seed integer for reproducible inferences (`-1` for random seed). |
-| `-t` | `--threads` | `6` | CPU threads for parallel tree construction. |
+| `-t` | `--threads` | `All CPUs` | CPU threads for parallel tree construction (default: all available CPUs). |
 | `-v` | `--verbose` | `False` | Verbose debug output logging. |
 | `-h` | `--help` | | Display help message and exit. |
 
@@ -50,7 +50,8 @@ In consensus mode, single-gene phylogenetic trees are inferred individually for 
 phyling tree -I filtered_align -o consensus_tree -t 16
 ```
 
-- **Substitution Models**: Applies `LG` model for protein alignments and `GTR` model for DNA CDS alignments.
+> **Note on Substitution Models:**
+> All tree-building tools offer more than a single substitution model for phylogenetic inference. To simplify model selection, Phyling applies the `GTR` model for DNA sequences and the `LG` model for peptide data in consensus mode. In concatenation mode, Phyling follows a series of steps to select the best-suited model(s) via ModelFinder (with IQ-TREE).
 
 ---
 
@@ -96,7 +97,7 @@ phyling tree -I filtered_align -M iqtree -o partition_tree -c -p -t 16
 
 ### Graphical Tree Figures (`-f / --figure`)
 
-Specify `-f` to render a publication-ready tree visualization using Matplotlib:
+Specify `-f` to render a simple tree visualization using Matplotlib:
 
 ```sh
 phyling tree -I filtered_align -o tree_output -f -t 8
