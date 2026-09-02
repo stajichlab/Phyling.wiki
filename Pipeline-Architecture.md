@@ -1,0 +1,69 @@
+# Pipeline Architecture & Benchmarks
+
+This page details the underlying methodology, algorithmic design, and benchmark performance of **Phyling**, as published in *G3: Genes|Genomes|Genetics* (DOI: [10.1093/g3journal/jkag062](https://doi.org/10.1093/g3journal/jkag062)).
+
+---
+
+## Background & Motivation
+
+Phylogenomic species tree reconstruction traditionally relies on identifying orthologous gene families across target genomes. Established tools like **OrthoFinder** rely on all-vs-all reciprocal best-hit (RBH) sequence comparisons. 
+
+While accurate, all-vs-all blast/diamond searches scale **quadratically ($O(N^2)$)** with the number of input species ($N$). As genomic datasets grow to hundreds or thousands of species, RBH approaches become computationally prohibitive in terms of CPU hours and memory usage.
+
+**Phyling** resolves this scalability bottleneck by adopting a **Profile HMM Marker Search** paradigm:
+
+```
+Traditional RBH (OrthoFinder):   Species A ◄── All-vs-All ──► Species B   [O(N²) Complexity]
+
+Phyling Profile HMM Search:       Species A/B/C/D ──► BUSCO HMM Set        [O(N) Complexity]
+```
+
+By searching input proteomes directly against pre-curated single-copy ortholog HMM profiles from the [BUSCO database](https://busco-data.ezlab.org/v5/data/lineages/), search time scales **linearly ($O(N)$)** with sample count.
+
+---
+
+## Methodological Comparison
+
+| Feature / Metric | **Phyling** | **OrthoFinder** | **GToTree** |
+| :--- | :--- | :--- | :--- |
+| **Search Paradigm** | Profile HMM Search (BUSCO v5) | Reciprocal Best Hit (Diamond/BLAST) | Profile HMM Search (HMMER3) |
+| **Computational Complexity** | **$O(N)$** (Linear) | $O(N^2)$ (Quadratic) | $O(N)$ (Linear) |
+| **HMM Search Acceleration** | **PyHMMER** (C-level binding) | N/A | External HMMER binaries |
+| **CDS DNA Back-translation** | **Yes** (Native auto-translate & back-translate) | No (Protein only) | Partial |
+| **Ortholog Informativeness** | **Yes** (PhyKIT Treeness/RCV ranking) | No | No |
+| **Tree Construction Modes** | **Consensus & Concatenation** (Partitioned & Unpartitioned) | Concatenation / Species Tree | Concatenation |
+| **Incremental Checkpoints** | **Yes** (Add/remove genomes without full re-search) | No | No |
+
+---
+
+## Benchmark Highlights & Performance
+
+In extensive comparative benchmarks against OrthoFinder and GToTree across fungal and eukaryotic genomic datasets:
+
+1. **Runtime Efficiency**: Phyling completes ortholog extraction and tree construction substantially faster than OrthoFinder, achieving an order-of-magnitude reduction in total CPU time.
+2. **Memory Footprint**: By utilizing PyHMMER in-memory search structures, memory usage remains lightweight even when scaling to large proteomic datasets.
+3. **Topology Accuracy & Congruence**: Phylogenetic trees constructed by Phyling exhibit high topological congruence with trees derived from full OrthoFinder orthogroups, confirming that curated BUSCO profile HMMs effectively capture core phylogenomic signal.
+
+---
+
+## Modular Pipeline Breakdown
+
+```
+[ Input Proteome / CDS ]
+           │
+           ▼
+  ┌─────────────────┐
+  │ Module 1: ALIGN │ ──► Profile HMM Search (PyHMMER) against BUSCO HMMs
+  └────────┬────────┘     Automatic CDS Translation & Back-translation
+           │              Generates MSA (.mfa) files & saves Checkpoint
+           ▼
+  ┌──────────────────┐
+  │ Module 2: FILTER │ ──► Computes Treeness & Relative Composition Variability (RCV) via PhyKIT
+  └────────┬─────────┘     Ranks markers by toverr = Treeness / RCV
+           │              Selects top N informative markers
+           ▼
+  ┌────────────────┐
+  │ Module 3: TREE │ ──► Consensus Mode (ASTER/ASTRAL coalescence) OR
+  └────────────────┘     Concatenation Mode (FastTree / IQ-TREE / RAxML-NG)
+                          Supports Partition Analysis (-p) & ModelFinder
+```
