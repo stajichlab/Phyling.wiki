@@ -48,22 +48,34 @@ In extensive comparative benchmarks against OrthoFinder and GToTree across funga
 
 ## Modular Pipeline Breakdown
 
-```
-[ Input Proteome / CDS ]
-           │
-           ▼
-  ┌─────────────────┐
-  │ Module 1: ALIGN │ ──► Profile HMM Search (PyHMMER) against BUSCO HMMs
-  └────────┬────────┘     Automatic CDS Translation & Back-translation
-           │              Generates MSA (.mfa) files & saves Checkpoint
-           ▼
-  ┌──────────────────┐
-  │ Module 2: FILTER │ ──► Computes Treeness & Relative Composition Variability (RCV) via PhyKIT
-  └────────┬─────────┘     Ranks markers by toverr = Treeness / RCV
-           │              Selects top N informative markers
-           ▼
-  ┌────────────────┐
-  │ Module 3: TREE │ ──► Consensus Mode (ASTER/ASTRAL coalescence) OR
-  └────────────────┘     Concatenation Mode (FastTree / IQ-TREE / RAxML-NG)
-                          Supports Partition Analysis (-p) & ModelFinder
+```mermaid
+flowchart TD
+    In["Input Proteome / CDS Data"] --> M1["1. Align Module (phyling align)"]
+    
+    subgraph Align ["1. Align Module"]
+        M1 --> A1["Profile HMM Search via PyHMMER"]
+        A1 --> A2["Automatic CDS Translation & Back-Translation"]
+        A2 --> A3["Generate MSA (.mfa) & Checkpoint File"]
+    end
+    
+    A3 --> M2["2. Filter Module (phyling filter)"]
+    
+    subgraph Filter ["2. Filter Module"]
+        M2 --> F1["Compute Treeness & RCV via PhyKIT"]
+        F1 --> F2["Rank Markers by toverr = Treeness / RCV"]
+        F2 --> F3["Select Top N Informative Markers"]
+    end
+    
+    F3 --> M3["3. Tree Module (phyling tree)"]
+    
+    subgraph Tree ["3. Tree Module"]
+        M3 --> T1{"Tree Strategy"}
+        T1 -- "Default" --> T2["Consensus Tree (ASTER/ASTRAL)"]
+        T1 -- "-c / --concat" --> T3["Concatenated Supermatrix"]
+        T3 -- "-p / --partition" --> T4["Partitioned Analysis (IQ-TREE / RAxML-NG)"]
+    end
+    
+    T2 --> Out["Final Species Tree (.nwk & figure)"]
+    T3 --> Out
+    T4 --> Out
 ```

@@ -23,34 +23,10 @@ Published in *G3: Genes&#124;Genomes&#124;Genetics*: [jkag062 (2026)](https://do
 
 ## Pipeline Flowchart
 
-```
-                            ┌────────────────────────┐
-                            │ Input Protein/CDS Fasta│
-                            └───────────┬────────────┘
-                                        │
-                                        ▼
-┌──────────────────┐        ┌────────────────────────┐
-│  BUSCO HMM Sets  ├───────►│    1. Align Module     │
-│ (phyling download│        │ (hmmsearch & alignment)│
-└──────────────────┘        └───────────┬────────────┘
-                                        │ Checkpoint Saved
-                                        ▼
-                            ┌────────────────────────┐
-                            │    2. Filter Module    │
-                            │  (Treeness/RCV ranking)│
-                            └───────────┬────────────┘
-                                        │
-                                        ▼
-                            ┌────────────────────────┐
-                            │     3. Tree Module     │
-                            │(Consensus/Concatenate) │
-                            └───────────┬────────────┘
-                                        │
-                                        ▼
-                            ┌────────────────────────┐
-                            │ Final Species Tree     │
-                            └───────────┬────────────┘
-```
+<p align="center">
+  <img src="https://raw.githubusercontent.com/stajichlab/Phyling/main/misc/phyling_flowchart-light.svg#gh-light-mode-only" alt="Phyling flowchart" width="800">
+  <img src="https://raw.githubusercontent.com/stajichlab/Phyling/main/misc/phyling_flowchart-dark.svg#gh-dark-mode-only" alt="Phyling flowchart" width="800">
+</p>
 
 ---
 
@@ -63,5 +39,5 @@ Published in *G3: Genes&#124;Genomes&#124;Genetics*: [jkag062 (2026)](https://do
   - **[Align](Align)** — Running ortholog search, multithreading, CDS handling, and checkpoints.
   - **[Filter](Filter)** — Trimming & filtering alignments by treeness/RCV scores.
   - **[Tree](Tree)** — Building consensus and concatenated phylogenetic trees.
-- **[Pipeline Architecture & Benchmarks](Pipeline-Architecture)** — Methodological breakdown, algorithm comparisons (vs. OrthoFinder & GToTree), and scaling performance.
+- **[Pipeline Architecture & Benchmarks](Pipeline-Architecture)** — Methodological breakdown and scaling performance.
 - **[Citation and References](Citation-and-References)** — Publication metadata and citations for underlying dependencies.
