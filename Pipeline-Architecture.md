@@ -22,20 +22,6 @@ By searching input proteomes directly against pre-curated single-copy ortholog H
 
 ---
 
-## Methodological Comparison
-
-| Feature / Metric | **Phyling** | **OrthoFinder** | **GToTree** |
-| :--- | :--- | :--- | :--- |
-| **Search Paradigm** | Profile HMM Search (BUSCO v5) | Reciprocal Best Hit (Diamond/BLAST) | Profile HMM Search (HMMER3) |
-| **Computational Complexity** | **$O(N)$** (Linear) | $O(N^2)$ (Quadratic) | $O(N)$ (Linear) |
-| **HMM Search Acceleration** | **PyHMMER** (C-level binding) | N/A | External HMMER binaries |
-| **CDS DNA Back-translation** | **Yes** (Native auto-translate & back-translate) | No (Protein only) | Partial |
-| **Ortholog Informativeness** | **Yes** (PhyKIT Treeness/RCV ranking) | No | No |
-| **Tree Construction Modes** | **Consensus & Concatenation** (Partitioned & Unpartitioned) | Concatenation / Species Tree | Concatenation |
-| **Incremental Checkpoints** | **Yes** (Add/remove genomes without full re-search) | No | No |
-
----
-
 ## Benchmark Highlights & Performance
 
 In extensive comparative benchmarks against OrthoFinder and GToTree across fungal and eukaryotic genomic datasets:
