@@ -1,5 +1,3 @@
-# Nextflow Workflow (nf_phyling)
-
 For high-throughput execution across large genomic cohorts, high-performance computing (HPC) clusters, or cloud infrastructure, the Phyling pipeline is wrapped in a dedicated Nextflow workflow: **[nf_phyling](https://github.com/stajichlab/nf_phyling)**.
 
 ---

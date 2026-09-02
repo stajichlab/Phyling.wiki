@@ -1,5 +1,3 @@
-# Installation & Setup Guide
-
 Phyling can be installed via **Conda** (recommended), **Pixi**, from the **latest release**, or cloned directly from **GitHub**.
 
 ---

@@ -1,5 +1,3 @@
-# Pipeline Architecture & Benchmarks
-
 This page details the underlying methodology, algorithmic design, and benchmark performance of **Phyling**, as published in *G3: Genes&#124;Genomes&#124;Genetics* (DOI: [10.1093/g3journal/jkag062](https://doi.org/10.1093/g3journal/jkag062)).
 
 ---
@@ -8,7 +6,7 @@ This page details the underlying methodology, algorithmic design, and benchmark 
 
 Phylogenomic species tree reconstruction traditionally relies on identifying orthologous gene families across target genomes. Established tools like **OrthoFinder** rely on all-vs-all reciprocal best-hit (RBH) sequence comparisons. 
 
-While accurate, all-vs-all blast/diamond searches scale **quadratically ($O(N^2)$)** with the number of input species ($N$). As genomic datasets grow to hundreds or thousands of species, RBH approaches become computationally prohibitive in terms of CPU hours and memory usage.
+While accurate, all-vs-all blast/diamond searches scale **quadratically (O(N²))** with the number of input species (N). As genomic datasets grow to hundreds or thousands of species, RBH approaches become computationally prohibitive in terms of CPU hours and memory usage.
 
 **Phyling** resolves this scalability bottleneck by adopting a **Profile HMM Marker Search** paradigm:
 
@@ -18,7 +16,7 @@ Traditional RBH (OrthoFinder):   Species A ◄── All-vs-All ──► Specie
 Phyling Profile HMM Search:       Species A/B/C/D ──► BUSCO HMM Set        [O(N) Complexity]
 ```
 
-By searching input proteomes directly against pre-curated single-copy ortholog HMM profiles from the [BUSCO database](https://busco-data.ezlab.org/v5/data/lineages/), search time scales **linearly ($O(N)$)** with sample count.
+By searching input proteomes directly against pre-curated single-copy ortholog HMM profiles from the [BUSCO database](https://busco-data.ezlab.org/v5/data/lineages/), search time scales **linearly (O(N))** with sample count.
 
 ---
 

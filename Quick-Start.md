@@ -1,5 +1,3 @@
-# Quick Start Guide
-
 This guide walks through a complete example pipeline execution using sample data included in the Phyling repository repository (`example/` folder).
 
 ---

@@ -1,6 +1,4 @@
-# Filter
-
-The `filter` module evaluates the phylogenetic informativeness of individual ortholog alignment files using **PhyKIT**, ranks them by their **treeness over RCV (`toverr`)** score, and selects the top $N$ markers for species tree inference.
+The `filter` module evaluates the phylogenetic informativeness of individual ortholog alignment files using **PhyKIT**, ranks them by their **treeness over RCV (`toverr`)** score, and selects the top N markers for species tree inference.
 
 ---
 
@@ -22,7 +20,7 @@ phyling filter -i FILE1.mfa FILE2.mfa ... -n TOP_N [OPTIONS]
 | :--- | :--- | :--- |
 | `-i` | `--inputs` | Input Multiple Sequence Alignment (`.mfa`) FASTA files. |
 | `-I` | `--input_dir` | Input directory containing alignment FASTA files. |
-| `-n` | `--top_n_toverr` | Integer specifying the top $N$ ranked markers to select for tree building. |
+| `-n` | `--top_n_toverr` | Integer specifying the top N ranked markers to select for tree building. |
 
 ### Options
 
@@ -45,7 +43,9 @@ Phyling integrates **PhyKIT** to measure two key metrics:
 1. **Treeness**: The proportion of overall tree length corresponding to internal branches (higher treeness indicates stronger phylogenetic signal relative to terminal branch noise).
 2. **Relative Composition Variability (RCV)**: Measures compositional heterogeneity across taxa (lower RCV indicates lower susceptibility to compositional bias).
 
-$$\text{toverr} = \frac{\text{Treeness}}{\text{RCV}}$$
+```
+toverr = Treeness / RCV
+```
 
 Markers with higher `toverr` values are ranked at the top and selected for final tree inference.
 
@@ -56,7 +56,7 @@ Markers with higher `toverr` values are ranked at the top and selected for final
 Executing `phyling filter` generates:
 
 1. **`treeness.tsv`**: A tab-separated file listing calculated treeness, RCV, and `toverr` metrics for all evaluated input markers, sorted in descending order of informativeness.
-2. **Selected Alignments (`filtered_align/`)**: Symbolic links pointing to the top $N$ selected `.mfa` alignment files.
+2. **Selected Alignments (`filtered_align/`)**: Symbolic links pointing to the top N selected `.mfa` alignment files.
 
 ---
 
@@ -80,9 +80,9 @@ phyling filter -I align -o filtered_align -n 20 --ml -t 16
 
 ## Handling Missing Samples Warnings
 
-When filtering for the top $N$ markers, certain sample genomes with high rates of missing genes may lack ortholog representations in the top $N$ set. 
+When filtering for the top N markers, certain sample genomes with high rates of missing genes may lack ortholog representations in the top N set. 
 
-If any sample is completely absent from the top $N$ alignments, `phyling filter` will emit a **warning message**:
+If any sample is completely absent from the top N alignments, `phyling filter` will emit a **warning message**:
 
 ```
 [WARNING] Sample 'Genome_X' has no ortholog markers in the selected top 20 alignments!

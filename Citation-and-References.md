@@ -1,5 +1,3 @@
-# Citation & References
-
 If you use **Phyling** in your research, please cite the primary publication along with the integrated software components used in your workflow.
 
 ---
