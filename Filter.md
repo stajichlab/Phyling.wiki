@@ -1,4 +1,4 @@
-# Module: Filter
+# Filter
 
 The `filter` module evaluates the phylogenetic informativeness of individual ortholog alignment files using **PhyKIT**, ranks them by their **treeness over RCV (`toverr`)** score, and selects the top $N$ markers for species tree inference.
 

@@ -1,4 +1,4 @@
-# Module: Align
+# Align
 
 The `align` module identifies single-copy orthologous markers across sample genomes using profile HMM searches (`hmmsearch`), extracts matching sequences, and aligns them into Multiple Sequence Alignment (MSA) files.
 

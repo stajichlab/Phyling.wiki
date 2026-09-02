@@ -4,10 +4,10 @@
 * **[Quick Start](Quick-Start)**
 
 ### Command Modules
-* **[Module: Download](Module:-Download)**
-* **[Module: Align](Module:-Align)**
-* **[Module: Filter](Module:-Filter)**
-* **[Module: Tree](Module:-Tree)**
+* **[Download](Download)**
+* **[Align](Align)**
+* **[Filter](Filter)**
+* **[Tree](Tree)**
 
 ### Architecture & Benchmark
 * **[Pipeline Architecture](Pipeline-Architecture)**

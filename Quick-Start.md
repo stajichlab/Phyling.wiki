@@ -106,7 +106,7 @@ phyling tree -I filtered_cds -o tree_cds_output -c -M iqtree -t 8 --seqtype dna
 ## Next Steps
 
 - Explore detailed command options for each module:
-  - **[Module: Download](Module:-Download)**
-  - **[Module: Align](Module:-Align)**
-  - **[Module: Filter](Module:-Filter)**
-  - **[Module: Tree](Module:-Tree)**
+  - **[Download](Download)**
+  - **[Align](Align)**
+  - **[Filter](Filter)**
+  - **[Tree](Tree)**

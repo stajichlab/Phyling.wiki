@@ -1,4 +1,4 @@
-# Module: Tree
+# Tree
 
 The `tree` module constructs the final species phylogenetic tree from selected multiple sequence alignment (`.mfa`) files, supporting both **consensus (coalescence-based)** and **concatenation (supermatrix-based)** strategies.
 

@@ -1,4 +1,4 @@
-# Module: Download
+# Download
 
 The `download` module fetches and manages Hidden Markov Model (HMM) marker sets from the [BUSCO database](https://busco-data.ezlab.org/v5/data/lineages/) (v5 database supported).
 

@@ -59,9 +59,9 @@ Published in *G3: Genes|Genomes|Genetics*: [jkag062 (2026)](https://doi.org/10.1
 - **[Installation](Installation)** — How to install Phyling via Conda, pip, source, or development environment, plus setting up `$PHYLING_DB`.
 - **[Quick Start](Quick-Start)** — Walkthrough using the provided example peptide and CDS datasets.
 - **Command Module Reference**:
-  - **[Module: Download](Module:-Download)** — Downloading and managing BUSCO HMM marker sets.
-  - **[Module: Align](Module:-Align)** — Running ortholog search, multithreading, CDS handling, and checkpoints.
-  - **[Module: Filter](Module:-Filter)** — Trimming & filtering alignments by treeness/RCV scores.
-  - **[Module: Tree](Module:-Tree)** — Building consensus and concatenated phylogenetic trees.
+  - **[Download](Download)** — Downloading and managing BUSCO HMM marker sets.
+  - **[Align](Align)** — Running ortholog search, multithreading, CDS handling, and checkpoints.
+  - **[Filter](Filter)** — Trimming & filtering alignments by treeness/RCV scores.
+  - **[Tree](Tree)** — Building consensus and concatenated phylogenetic trees.
 - **[Pipeline Architecture & Benchmarks](Pipeline-Architecture)** — Methodological breakdown, algorithm comparisons (vs. OrthoFinder & GToTree), and scaling performance.
 - **[Citation and References](Citation-and-References)** — Publication metadata and citations for underlying dependencies.
