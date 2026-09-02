@@ -93,7 +93,39 @@ export PHYLING_DB=/path/user/phyling_db:/path/group/phyling_db:/path/sys/phyling
 
 ## 6. Developer Setup
 
-If you plan to contribute to Phyling, clone the repo and create the Conda development environment:
+Developers can set up a local development environment using either **Pixi** (recommended, configured via `pyproject.toml`) or **Conda** (`dev_environment.yml`).
+
+### Option A: Using Pixi (Recommended)
+
+Phyling includes native Pixi workspace configuration inside `pyproject.toml` (`[tool.pixi.*]`), defining channels (`conda-forge`, `bioconda`), dependencies, dev environments, editable package installation, and test tasks.
+
+```sh
+git clone https://github.com/stajichlab/Phyling.git
+cd Phyling
+
+# Install development environment defined in pyproject.toml
+pixi install --environment dev
+
+# Activate the development environment shell
+pixi shell -e dev
+
+# Set up pre-commit hooks
+pre-commit install
+
+# Run automated tests defined in pyproject.toml
+pixi run test
+```
+
+#### Key Pixi Dev Commands (via `pyproject.toml`):
+- **Run Tests**: `pixi run test` (executes `pytest`)
+- **Run Linting**: `pixi run -e dev ruff check .` (uses `ruff` installed in dev feature)
+- **Interactive Shell**: `pixi shell -e dev` (spawns shell with `phyling` installed in editable mode)
+
+---
+
+### Option B: Using Conda
+
+Alternatively, use `dev_environment.yml` to set up a Conda environment:
 
 ```sh
 git clone https://github.com/stajichlab/Phyling.git
@@ -107,7 +139,7 @@ conda activate phyling
 pre-commit install
 ```
 
-To update an existing development environment:
+To update an existing Conda development environment:
 
 ```sh
 conda env update -f dev_environment.yml --prune

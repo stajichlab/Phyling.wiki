@@ -7,7 +7,7 @@ If you use **Phyling** in your research, please cite the primary publication alo
 ## Primary Citation
 
 > **Phyling: Fast, scalable, and user-friendly phylogenomic reconstruction of species phylogenies.**  
-> *G3: Genes|Genomes|Genetics*, Volume 16, Issue 5, 2026, jkag062.  
+> *G3: Genes&#124;Genomes&#124;Genetics*, Volume 16, Issue 5, 2026, jkag062.  
 > DOI: [10.1093/g3journal/jkag062](https://doi.org/10.1093/g3journal/jkag062)
 
 ### BibTeX Entry

@@ -6,7 +6,7 @@
 
 **Phyling** is a fast, scalable, and user-friendly software pipeline for phylogenomic reconstruction of species phylogenies directly from protein-encoded or nucleotide genomic data.
 
-Published in *G3: Genes|Genomes|Genetics*: [jkag062 (2026)](https://doi.org/10.1093/g3journal/jkag062).
+Published in *G3: Genes&#124;Genomes&#124;Genetics*: [jkag062 (2026)](https://doi.org/10.1093/g3journal/jkag062).
 
 ---
 

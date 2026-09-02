@@ -1,6 +1,6 @@
 # Pipeline Architecture & Benchmarks
 
-This page details the underlying methodology, algorithmic design, and benchmark performance of **Phyling**, as published in *G3: Genes|Genomes|Genetics* (DOI: [10.1093/g3journal/jkag062](https://doi.org/10.1093/g3journal/jkag062)).
+This page details the underlying methodology, algorithmic design, and benchmark performance of **Phyling**, as published in *G3: Genes&#124;Genomes&#124;Genetics* (DOI: [10.1093/g3journal/jkag062](https://doi.org/10.1093/g3journal/jkag062)).
 
 ---
 
