@@ -56,7 +56,7 @@ Published in *G3: Genes|Genomes|Genetics*: [jkag062 (2026)](https://doi.org/10.1
 
 ## Wiki Navigation
 
-- **[Installation](Installation)** — How to install Phyling via Conda, pip, source, or development environment, plus setting up `$PHYLING_DB`.
+- **[Installation](Installation)** — How to install Phyling via Conda, Pixi, pip, source, or development environment, plus setting up `$PHYLING_DB`.
 - **[Quick Start](Quick-Start)** — Walkthrough using the provided example peptide and CDS datasets.
 - **Command Module Reference**:
   - **[Download](Download)** — Downloading and managing BUSCO HMM marker sets.

@@ -1,6 +1,6 @@
 # Installation & Setup Guide
 
-Phyling can be installed via **Conda** (recommended for non-developers), from the **latest release**, or cloned directly from **GitHub**.
+Phyling can be installed via **Conda** (recommended), **Pixi**, from the **latest release**, or cloned directly from **GitHub**.
 
 ---
 
@@ -14,7 +14,34 @@ conda install bioconda::phyling
 
 ---
 
-## 2. Install from Latest Stable Release
+## 2. Pixi Installation (Fast Alternative)
+
+[Pixi](https://pixi.sh) is a high-performance package manager built on top of the Conda ecosystem.
+
+### Global CLI Installation
+
+To install `phyling` globally using Pixi:
+
+```sh
+pixi global install -c bioconda phyling
+```
+
+### Adding to a Pixi Project
+
+To use `phyling` within a local Pixi project environment:
+
+```sh
+pixi init my_phyling_project
+cd my_phyling_project
+pixi add -c bioconda phyling
+
+# Run phyling commands inside the pixi environment
+pixi run phyling --help
+```
+
+---
+
+## 3. Install from Latest Stable Release
 
 You can download the source code from the [latest stable release](https://github.com/stajichlab/Phyling/releases/latest) on GitHub, decompress it, and install via pip:
 
@@ -28,7 +55,7 @@ pip install .
 
 ---
 
-## 3. Install from GitHub (Git Clone)
+## 4. Install from GitHub (Git Clone)
 
 To get the latest development version:
 
@@ -45,7 +72,7 @@ pip install -e .
 
 ---
 
-## 4. Setup Marker Set Storage (`$PHYLING_DB`)
+## 5. Setup Marker Set Storage (`$PHYLING_DB`)
 
 By default, Phyling downloads and saves BUSCO HMM marker sets to `~/.phyling` in the user's home directory. 
 
@@ -64,7 +91,7 @@ export PHYLING_DB=/path/user/phyling_db:/path/group/phyling_db:/path/sys/phyling
 
 ---
 
-## 5. Developer Setup
+## 6. Developer Setup
 
 If you plan to contribute to Phyling, clone the repo and create the Conda development environment:
 
