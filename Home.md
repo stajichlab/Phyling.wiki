@@ -15,7 +15,7 @@ Published in *G3: Genes&#124;Genomes&#124;Genetics*: [jkag062 (2026)](https://do
 - **Multithreaded & High Performance**: Powered by [PyHMMER](https://pyhmmer.readthedocs.io/), achieving massive speedups and significantly reduced memory usage when scaling to thousands of genomes.
 - **Incremental Checkpointing**: Saves search and alignment checkpoints to avoid repeating HMM searches when adding or removing samples in iterative analyses.
 - **Informativeness Filtering**: Integrates [PhyKIT](https://jlsteenwyk.com/PhyKIT/) to rank and select orthologs based on treeness/RCV (`toverr`) scores, reducing compositional bias and noise.
-- **Flexible Tree Inferences**: Supports both **Consensus** (coalescence-based via [ASTER]/[ASTRAL]) and **Concatenation** (supermatrix-based) strategies, with partition model support ([IQ-TREE], [RAxML-NG], [FastTree]).
+- **Flexible Tree Inferences**: Supports both **Consensus** (coalescence-based via [ASTER](https://github.com/chaoszhang/ASTER) / [ASTRAL](https://github.com/smirarab/ASTRAL)) and **Concatenation** (supermatrix-based) strategies, with partition model support ([IQ-TREE](http://www.iqtree.org/), [RAxML-NG](https://github.com/amkozlov/raxml-ng), [FastTree](https://github.com/morgannprice/fasttree)).
 
 ---
 
