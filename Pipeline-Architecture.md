@@ -50,32 +50,36 @@ In extensive comparative benchmarks against OrthoFinder and GToTree across funga
 
 ```mermaid
 flowchart TD
-    In["Input Proteome / CDS Data"] --> M1["1. Align Module (phyling align)"]
-    
-    subgraph Align ["1. Align Module"]
-        M1 --> A1["Profile HMM Search via PyHMMER"]
-        A1 --> A2["Automatic CDS Translation & Back-Translation"]
-        A2 --> A3["Generate MSA (.mfa) & Checkpoint File"]
+    subgraph AlignMod ["Align Module"]
+        InputData{"Input Data Type"}
+        InputData -- "DNA CDS" --> Translate["Translate CDS to Protein"]
+        InputData -- "Protein" --> HMMSearch
+        Translate --> HMMSearch["Profile HMM Search via PyHMMER"]
+        HMMSearch --> MSA["Multiple Sequence Alignment (hmmalign / muscle)"]
+        MSA --> IsCDS{"Was Input CDS?"}
+        IsCDS -- "Yes" --> BackTranslate["Back-Translate Protein MSA to DNA"]
+        IsCDS -- "No" --> OutputMSA
+        BackTranslate --> OutputMSA["Generate MSA (.mfa) & Checkpoint File"]
     end
-    
-    A3 --> M2["2. Filter Module (phyling filter)"]
-    
-    subgraph Filter ["2. Filter Module"]
-        M2 --> F1["Compute Treeness & RCV via PhyKIT"]
+
+    OutputMSA --> FilterStart["Filter Module (phyling filter)"]
+
+    subgraph FilterMod ["Filter Module"]
+        FilterStart --> F1["Compute Treeness & RCV via PhyKIT"]
         F1 --> F2["Rank Markers by toverr = Treeness / RCV"]
         F2 --> F3["Select Top N Informative Markers"]
     end
-    
-    F3 --> M3["3. Tree Module (phyling tree)"]
-    
-    subgraph Tree ["3. Tree Module"]
-        M3 --> T1{"Tree Strategy"}
-        T1 -- "Default" --> T2["Consensus Tree (ASTER/ASTRAL)"]
-        T1 -- "-c / --concat" --> T3["Concatenated Supermatrix"]
-        T3 -- "-p / --partition" --> T4["Partitioned Analysis (IQ-TREE / RAxML-NG)"]
+
+    F3 --> TreeStart["Tree Module (phyling tree)"]
+
+    subgraph TreeMod ["Tree Module"]
+        TreeStart --> Strategy{"Tree Strategy"}
+        Strategy -- "Default" --> Consensus["Consensus Tree (ASTER / ASTRAL)"]
+        Strategy -- "-c / --concat" --> Concat["Concatenated Supermatrix"]
+        Concat -- "-p / --partition" --> Partition["Partitioned Analysis (IQ-TREE / RAxML-NG)"]
     end
-    
-    T2 --> Out["Final Species Tree (.nwk & figure)"]
-    T3 --> Out
-    T4 --> Out
+
+    Consensus --> FinalTree["Final Species Tree (.nwk & figure)"]
+    Concat --> FinalTree
+    Partition --> FinalTree
 ```
