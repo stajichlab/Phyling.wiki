@@ -62,24 +62,25 @@ flowchart TD
         BackTranslate --> OutputMSA["Generate MSA (.mfa) & Checkpoint File"]
     end
 
-    OutputMSA --> FilterStart["Filter Module (phyling filter)"]
+    OutputMSA --> F1
 
     subgraph FilterMod ["Filter Module"]
-        FilterStart --> F1["Compute Treeness & RCV via PhyKIT"]
-        F1 --> F2["Rank Markers by toverr = Treeness / RCV"]
+        F1["Compute Treeness & RCV via PhyKIT"] --> F2["Rank Markers by toverr = Treeness / RCV"]
         F2 --> F3["Select Top N Informative Markers"]
     end
 
-    F3 --> TreeStart["Tree Module (phyling tree)"]
+    F3 --> Strategy
 
     subgraph TreeMod ["Tree Module"]
-        TreeStart --> Strategy{"Tree Strategy"}
-        Strategy -- "Default" --> Consensus["Consensus Tree (ASTER / ASTRAL)"]
-        Strategy -- "-c / --concat" --> Concat["Concatenated Supermatrix"]
-        Concat -- "-p / --partition" --> Partition["Partitioned Analysis (IQ-TREE / RAxML-NG)"]
+        Strategy{"Tree Strategy"} -- "Default" --> GeneTrees["Build Individual Gene Trees (FastTree)"]
+        GeneTrees --> Consensus["Consensus Analysis (ASTER / ASTRAL)"]
+        
+        Strategy -- "-c / --concat" --> Concat["Concatenate Alignments to Supermatrix"]
+        Concat --> ConcatTree["Infer Supermatrix Tree (FastTree / IQ-TREE / RAxML-NG)"]
+        ConcatTree -- "-p / --partition" --> Partition["Partitioned Analysis & ModelFinder"]
     end
 
     Consensus --> FinalTree["Final Species Tree (.nwk & figure)"]
-    Concat --> FinalTree
+    ConcatTree --> FinalTree
     Partition --> FinalTree
 ```
