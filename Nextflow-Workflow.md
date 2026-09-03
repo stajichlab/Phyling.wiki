@@ -4,12 +4,14 @@ For high-throughput execution across large genomic cohorts, high-performance com
 
 ## Overview
 
-**`nf_phyling`** automates the end-to-end execution of Phyling modules (`download`, `align`, `filter`, `tree`) using [Nextflow](https://www.nextflow.io/). It handles data parallelization, resource management, dependency containerization, and HPC scheduler submission automatically.
+**`nf_phyling`** automates the end-to-end execution of Phyling modules (`download`, `align`, `filter`, `tree`) and more dedicated
+final tree inference using [Nextflow](https://www.nextflow.io/). It handles data parallelization, resource management, dependency
+containerization, and HPC scheduler submission automatically.
 
 ### Key Features
 
-- **HPC & Cloud Ready**: Out-of-the-box support for SLURM, SGE, LSF, PBS/Torque, and AWS Batch.
-- **Containerized Execution**: Native support for **Docker**, **Singularity**, **Apptainer**, and **Conda/Mamba** profiles for 100% reproducible environments.
+- **HPC Ready**: Out-of-the-box support for SLURM and UCR HPCC environment modules.
+- **Containerized Execution**: Native support for **Singularity/Apptainer** and **pixi** profiles for 100% reproducible environments.
 - **Parallel Processing**: Automatically shards HMM search and alignment tasks across cluster compute nodes to maximize throughput.
 - **Resumable Pipelines**: Nextflow's `-resume` capability ensures failed or interrupted cluster runs pick up right where they left off.
 
@@ -27,20 +29,13 @@ To run `nf_phyling` directly from GitHub:
 
 ```sh
 nextflow run stajichlab/nf_phyling \
-  --input "/path/to/fasta/*.fasta.gz" \
-  --markerset fungi_odb10 \
-  --top_n 20 \
-  -profile conda
+  -profile singularity_slurm,ucr_hpcc \
+  --seq_type protein \
+  --input /path/to/pep \
+  --prefix my_project \
+  --markerset fungi_odb12,mucoromycota_odb12 \
+  --outdir results/pep
 ```
-
-### Common Configuration Profiles (`-profile`)
-
-| Profile | Description |
-| :--- | :--- |
-| `conda` | Uses Conda to resolve software dependencies automatically. |
-| `singularity` | Uses pre-built Singularity containers for HPC environments. |
-| `docker` | Uses Docker containers for desktop or cloud execution. |
-| `slurm` | Submits jobs directly to a SLURM cluster workload manager. |
 
 ---
 
