@@ -22,7 +22,7 @@ Published in *G3: Genes&#124;Genomes&#124;Genetics*: [jkag062 (2026)](https://do
 ## Pipeline Flowchart
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/stajichlab/Phyling/main/misc/phyling_flowchart-light.svg" alt="Phyling flowchart" width="800">
+  <img src="Phyling_flowchart_light.svg" alt="Phyling flowchart" width="800">
 </p>
 
 ---
