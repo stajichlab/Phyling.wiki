@@ -1,4 +1,4 @@
-Phyling can be installed via **Conda** (recommended), **Pixi**, from the **latest release**, or cloned directly from **GitHub**.
+Phyling can be installed via **Conda** (recommended), **Pixi**, a **container image** (Docker/Apptainer), from the **latest release**, or cloned directly from **GitHub**.
 
 ---
 
@@ -39,7 +39,31 @@ pixi run phyling --help
 
 ---
 
-## 3. Install from Latest Stable Release
+## 3. Container Installation (Docker / Apptainer)
+
+A pre-built container image with Phyling and all its dependencies is published to the GitHub Container Registry at [ghcr.io/stajichlab/phyling](https://github.com/stajichlab/Phyling/pkgs/container/phyling). This is a convenient option for HPC clusters or environments where Conda/Pixi is not available.
+
+### Docker
+
+```sh
+docker pull ghcr.io/stajichlab/phyling:latest
+
+docker run --rm -v "$PWD:/data" -w /data ghcr.io/stajichlab/phyling:latest phyling --help
+```
+
+### Apptainer (Singularity)
+
+```sh
+apptainer pull phyling.sif docker://ghcr.io/stajichlab/phyling:latest
+
+apptainer exec phyling.sif phyling --help
+```
+
+> **Tip:** Replace `latest` with a specific version tag (e.g. `2.X.X`) for reproducible pipeline runs. Available tags are listed on the [package page](https://github.com/stajichlab/Phyling/pkgs/container/phyling/versions?filters%5Bversion_type%5D=tagged).
+
+---
+
+## 4. Install from Latest Stable Release
 
 You can download the source code from the [latest stable release](https://github.com/stajichlab/Phyling/releases/latest) on GitHub, decompress it, and install via pip:
 
@@ -53,7 +77,7 @@ pip install .
 
 ---
 
-## 4. Install from GitHub (Git Clone)
+## 5. Install from GitHub (Git Clone)
 
 To get the latest development version:
 
@@ -70,7 +94,7 @@ pip install -e .
 
 ---
 
-## 5. Setup Marker Set Storage (`$PHYLING_DB`)
+## 6. Setup Marker Set Storage (`$PHYLING_DB`)
 
 By default, Phyling downloads and saves BUSCO HMM marker sets to `~/.phyling` in the user's home directory. 
 
@@ -89,7 +113,7 @@ export PHYLING_DB=/path/user/phyling_db:/path/group/phyling_db:/path/sys/phyling
 
 ---
 
-## 6. Developer Setup
+## 7. Developer Setup
 
 Developers can set up a local development environment using either **Pixi** (recommended, configured via `pyproject.toml`) or **Conda** (`dev_environment.yml`).
 
@@ -147,7 +171,7 @@ conda env update -f dev_environment.yml --prune
 
 ## System Requirements & Software Stack
 
-- **Python**: `>= 3.9`
+- **[Python](https://www.python.org/)**: `>= 3.10,< 3.15`
 - **[Biopython](https://biopython.org/)**: Sequence parsing and file format support.
 - **[PyHMMER](https://pyhmmer.readthedocs.io/)**: Python bindings for HMMER3 for fast profile HMM searches.
 - **[pyfaidx](https://github.com/mdshw5/pyfaidx)**: Efficient random-access indexing of FASTA files.
